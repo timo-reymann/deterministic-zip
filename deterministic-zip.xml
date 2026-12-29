@@ -14,6 +14,10 @@
       <manifest-digest sha256new="K7CXLFQ3P3BKJFAHWMDFLV3DSE2A5LFFLLNIBQZEPHRSBNACV6LA"/>
       <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/7.1.1/deterministic-zip-7.1.1-windows-amd64.zip" size="1142824" type="application/zip"/>
     </implementation>
+    <implementation arch="Windows-x86_64" id="sha1new=354e8b4a92b0de3434473c083a0450afb119d801" released="2026-12-29" version="7.1.0">
+      <manifest-digest sha256new="4ILBSPWCNA3BYDWIDBCWZWTQLIMDIL46ZOXRJYYMEC4AO6VU6SYQ"/>
+      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/7.1.0/deterministic-zip-7.1.0-windows-amd64.zip" size="1142819" type="application/zip"/>
+    </implementation>
   </group>
   <group>
     <command name="run" path="deterministic-zip"/>
@@ -24,6 +28,22 @@
     <implementation arch="Linux-aarch64" id="sha1new=b3b1dac1ee52dca057035a1728cd14a8652fbc0c" released="2026-12-29" version="7.1.1">
       <manifest-digest sha256new="OJ37BCXUWYMCB6TNP7YBTKLLRBFOOBBXEO5LVD62HPPV3Z7GJW3A"/>
       <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/7.1.1/deterministic-zip-7.1.1-linux-arm64.zip" size="1008689" type="application/zip"/>
+    </implementation>
+    <implementation arch="Linux-x86_64" id="sha1new=b2d018d462be03dd8923edc494de7332a6525cfd" released="2026-12-29" version="7.1.0">
+      <manifest-digest sha256new="GBZQCY65GKQU6A44KZOMOYIFDDCWKUZBP5DLVKPPKPHGBRZYQCNQ"/>
+      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/7.1.0/deterministic-zip-7.1.0-linux-amd64.zip" size="1112885" type="application/zip"/>
+    </implementation>
+    <implementation arch="Linux-aarch64" id="sha1new=3d5ac302262f9387512f73882d5397e449cce92d" released="2026-12-29" version="7.1.0">
+      <manifest-digest sha256new="JEBC2JWZKMDSZ7NELPOXGZUIXU33EVTT55TVJCMGRR7XFFK74WSA"/>
+      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/7.1.0/deterministic-zip-7.1.0-linux-arm64.zip" size="1008690" type="application/zip"/>
+    </implementation>
+    <implementation arch="MacOSX-x86_64" id="sha1new=52f1b97a6a21dc4a90fd90c8253b4e8523782500" released="2026-12-29" version="7.1.0">
+      <manifest-digest sha256new="C3OYPCKX7STDAJY7IBTV5KYWNER7NA5TWBKG355XGM2PZJ4YSPXQ"/>
+      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/7.1.0/deterministic-zip-7.1.0-darwin-amd64.zip" size="1119848" type="application/zip"/>
+    </implementation>
+    <implementation arch="MacOSX-aarch64" id="sha1new=09d3c896e38b4c543d83042eb6f7d207d5e8e550" released="2026-12-29" version="7.1.0">
+      <manifest-digest sha256new="GALA2VPMV5442U433OBTWQXZZGP5TDGAXDQCXG6ACOJJBRODZ7XA"/>
+      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/7.1.0/deterministic-zip-7.1.0-darwin-arm64.zip" size="1039211" type="application/zip"/>
     </implementation>
   </group>
   <group>
@@ -39,7 +59,7 @@
   </group>
 </interface>
 <!-- Base64 Signature
-iHUEABYKAB0WIQT2COwtCjtQxZlQVtImh53xaz4+BAUCazO/igAKCRAmh53xaz4+
-BB+UAQCrFJUsgmp/prF8uc/WAzmU4xix8emWyuRNi+HIN09NXgEAvn8uI4p2qC2t
-LmzigXx004z8me3WsX+uwgVo4lAOkgs=
+iHUEABYKAB0WIQT2COwtCjtQxZlQVtImh53xaz4+BAUCazO/nQAKCRAmh53xaz4+
+BIhCAQDe6wBQFuiGOzer65Oa323yY5Vb+T1pGALJW1KQ25MeEwD/dzYW7SYq69AO
+FzU8iHNxZ5F7stz3T+JCPvGLk73jEAI=
 -->

@@ -115,7 +115,9 @@ jobs:
           command: ./scripts/package-release.sh "${CIRCLE_TAG#v}"
       - run:
           name: Publish release
-          command: gh release create ${CIRCLE_TAG} --generate-notes dist/*
+          # Recreating an already existing release (e.g. after re-pointing a tag)
+          # must not fail the job - fall back to replacing the assets instead
+          command: gh release create ${CIRCLE_TAG} --generate-notes dist/* || gh release upload ${CIRCLE_TAG} dist/* --clobber
 
   publish_0install_feed:
     executor: zero-install

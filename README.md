@@ -1,5 +1,11 @@
 deterministic-zip
 ===
+
+<p align="center">
+	<img width="300" src="https://raw.githubusercontent.com/timo-reymann/deterministic-zip/main/.github/images/logo.png">
+    <br />
+</p>
+
 [![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![GitHub Release](https://img.shields.io/github/v/release/timo-reymann/deterministic-zip?label=version)](https://github.com/timo-reymann/deterministic-zip/releases/latest)
 [![PyPI version](https://badge.fury.io/py/deterministic_zip_go.svg)](https://pypi.org/project/deterministic_zip_go)
@@ -14,8 +20,6 @@ deterministic-zip
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=timo-reymann_deterministic-zip&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=timo-reymann_deterministic-zip)
 
 <p align="center">
-	<img width="300" src="https://raw.githubusercontent.com/timo-reymann/deterministic-zip/main/.github/images/logo.png">
-    <br />
     Simple (almost drop-in) replacement for zip that produces deterministic files.
 </p>
 

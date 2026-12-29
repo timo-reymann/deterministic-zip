@@ -90,19 +90,6 @@ sudo mv deterministic-zip_darwin-amd64 /usr/local/bin/deterministic-zip
 go install github.com/timo-reymann/deterministic-zip@latest
 ```
 
-### Install with 0install
-
-Updates are managed through 0install, so `0install run` always uses the latest
-published release:
-
-```bash
-0install add deterministic-zip https://timo-reymann.github.io/deterministic-zip/deterministic-zip.xml
-0install run deterministic-zip --help
-```
-
-The feed is signed by a release key kept next to the feed. 0install downloads
-the key automatically and asks once to trust it on first run.
-
 ### Install with pip(x)
 
 Using pipx you can just use the following command use deterministic-zip as it is:

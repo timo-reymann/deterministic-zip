@@ -19,9 +19,7 @@ deterministic-zip
 [![Go Report Card](https://goreportcard.com/badge/github.com/timo-reymann/deterministic-zip)](https://goreportcard.com/report/github.com/timo-reymann/deterministic-zip)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=timo-reymann_deterministic-zip&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=timo-reymann_deterministic-zip)
 
-<p align="center">
-    Simple (almost drop-in) replacement for zip that produces deterministic files.
-</p>
+Simple (almost drop-in) replacement for zip that produces deterministic files.
 
 ## Background
 

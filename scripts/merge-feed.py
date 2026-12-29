@@ -96,6 +96,51 @@ def sorted_attrs(node):
     return sorted(node.attributes.keys())
 
 
+def generated_layout(generated_root):
+    """Maps (run-command path, arch) to the generated group carrying it.
+
+    Several platform groups can share the same run-command path (for example a
+    Linux and a macOS group both running "tool"), so the arch is part of the
+    key. Layouts come from the generated feed, which always reflects the
+    current template.
+    """
+    layout = {}
+    for group in direct_children(generated_root, "group"):
+        for path in run_command_paths(group):
+            for impl in direct_children(group, "implementation"):
+                layout.setdefault((path, impl.getAttribute("arch")), group)
+    return layout
+
+
+def group_for_path_arch(groups, path, arch):
+    """Returns the master group with that run-command path containing arch.
+
+    Falls back to any group with the path, then to a group containing the
+    arch, so groups added by older merge runs (which could route by path
+    alone) are still found.
+    """
+    with_path = [g for g in groups if path in run_command_paths(g)]
+    for group in with_path:
+        if any(impl.getAttribute("arch") == arch for impl in direct_children(group, "implementation")):
+            return group
+    if with_path:
+        return with_path[0]
+    for group in groups:
+        if any(impl.getAttribute("arch") == arch for impl in direct_children(group, "implementation")):
+            return group
+    return None
+
+
+def impl_insert(master_doc, target, impl):
+    """Appends impl to target, replacing an existing same version+arch entry."""
+    key = (impl.getAttribute("version"), impl.getAttribute("arch"))
+    for existing in list(direct_children(target, "implementation")):
+        if (existing.getAttribute("version"), existing.getAttribute("arch")) == key:
+            print(f"replacing existing implementation for version {key[0]} on {key[1]}")
+            target.removeChild(existing)
+    target.appendChild(master_doc.importNode(impl, True))
+
+
 def merge(master_path, generated_path, init_uri, canonical_uri):
     master_doc = minidom.parse(master_path) if init_uri is None else minidom.parse(generated_path)
     generated_doc = minidom.parse(generated_path)
@@ -118,28 +163,45 @@ def merge(master_path, generated_path, init_uri, canonical_uri):
     if init_uri is not None:
         return master_doc
 
-    master_groups = group_index(master_root)
-    for generated_group in direct_children(generated_root, "group"):
-        paths = run_command_paths(generated_group)
-        target = None
-        for path in paths:
-            if path in master_groups:
-                target = master_groups[path]
-                break
-        if target is None:
-            # Unknown platform layout: add the whole group verbatim.
-            target = master_root.appendChild(master_doc.importNode(generated_group, True))
-            continue
-        known_keys = impl_keys(target)
-        for impl in direct_children(generated_group, "implementation"):
-            key = (impl.getAttribute("version"), impl.getAttribute("arch"))
-            if key in known_keys:
-                print(f"replacing existing implementation for version {key[0]} on {key[1]}")
-                for existing in list(direct_children(target, "implementation")):
-                    existing_key = (existing.getAttribute("version"), existing.getAttribute("arch"))
-                    if existing_key == key:
-                        target.removeChild(existing)
-            target.appendChild(master_doc.importNode(impl, True))
+    # The generated feed defines the platform layout. The result is the
+    # generated structure plus every master implementation re-homed into the
+    # group for its (run-command path, arch). This also cleans up
+    # implementations that earlier path-only matching placed into the wrong
+    # group, because the layout always comes from the current template.
+    result_root = master_doc.importNode(generated_root, True)
+
+    if canonical_uri is not None:
+        result_root.setAttribute("uri", canonical_uri)
+    for feed_for in direct_children(result_root, "feed-for"):
+        feed_for.setAttribute("interface", canonical_uri)
+
+    layout = generated_layout(result_root)
+    orphan_groups = []
+    for group in list(direct_children(master_root, "group")):
+        paths = run_command_paths(group)
+        placed_any = False
+        for impl in list(direct_children(group, "implementation")):
+            placed = False
+            for path in paths:
+                key = (path, impl.getAttribute("arch"))
+                if key in layout:
+                    impl_insert(master_doc, layout[key], impl)
+                    group.removeChild(impl)
+                    placed = True
+                    placed_any = True
+                    break
+            if not placed:
+                # Platform no longer in the template: keep it in its own group.
+                continue
+        if placed_any and not direct_children(group, "implementation"):
+            master_root.removeChild(group)
+        elif direct_children(group, "implementation"):
+            orphan_groups.append(group)
+    for group in orphan_groups:
+        master_root.removeChild(group)
+        result_root.appendChild(master_doc.importNode(group, True))
+
+    master_root.parentNode.replaceChild(result_root, master_root)
     return master_doc
 
 
@@ -188,8 +250,11 @@ def main():
             fail(f"master feed {master_path} does not exist")
         result = merge(master_path, generated_path, init_uri=None, canonical_uri=canonical_uri)
 
+    # Sign before opening the output for writing: an empty file would be
+    # truncated into place if signing failed.
+    data = sign(result, key_id)
     with open(master_path, "wb") as file:
-        file.write(sign(result, key_id))
+        file.write(data)
     print(f"signed master feed written to {master_path}")
 
 

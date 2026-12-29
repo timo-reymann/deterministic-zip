@@ -281,27 +281,6 @@ make test-coverage-report
 make build
 ```
 
-## Alternatives
-
-As far as I know the following (GitHub) projects exist:
-
-- [bboe/deterministic_zip (Python)](https://github.com/bboe/deterministic_zip)
-    - You must list files explicitly
-    - Changed order -> changed zip
-    - You will need to install Python (no problem on Linux/Mac) and the package
-- [bitgenics/deterministic-zip (NodeJS/JavaScript)](https://github.com/bitgenics/deterministic-zip#readme)
-    - Support for globs and ignores order
-    - You need to install node.js, the package, and it has no cli interface
-- [orf/deterministic-zip (Rust)](https://github.com/orf/deterministic-zip)
-    - has prebuilt binaries for all relevant platforms (and other can be built easily)
-    - very basic, but you can customize compression (nice feature)
-
-All in all they are just simply not what I needed. My favourite is Rust, because its just simply dropping in a binary.
-Something that's very convenient especially when it comes to Docker builds.
-
-The main problem that all these solutions share is that it in my opinion cool things like excluding patterns, that I
-regularly use are simply not implemented, and i REALLY love glob patterns.
-
 ## Credits
 
 This whole project wouldnt be possible with the great work of the

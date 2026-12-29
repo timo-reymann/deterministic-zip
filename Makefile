@@ -2,6 +2,11 @@
 
 SHELL := /bin/bash
 VERSION=$(shell git describe --tags `git rev-list --tags --max-count=1`)
+# In CI the release tag can be newer than the fetched tags, so stamp the
+# version from CIRCLE_TAG when available instead of git describe.
+ifneq ($(CIRCLE_TAG),)
+VERSION=$(patsubst v%,%,$(CIRCLE_TAG))
+endif
 NOW=$(shell date +'%y-%m-%d_%H:%M:%S')
 COMMIT_REF=$(shell git rev-parse --short HEAD)
 BUILD_ARGS=-ldflags "-s -w -X github.com/timo-reymann/deterministic-zip/pkg/buildinfo.GitSha=$(COMMIT_REF) -X github.com/timo-reymann/deterministic-zip/pkg/buildinfo.Version=$(VERSION) -X github.com/timo-reymann/deterministic-zip/pkg/buildinfo.BuildTime=$(NOW)"

@@ -1,5 +1,12 @@
 deterministic-zip
 ===
+
+<p align="center">
+	<img width="300" src="https://raw.githubusercontent.com/timo-reymann/deterministic-zip/main/.github/images/logo.png">
+    <br />
+</p>
+
+[![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![GitHub Release](https://img.shields.io/github/v/release/timo-reymann/deterministic-zip?label=version)](https://github.com/timo-reymann/deterministic-zip/releases/latest)
 [![PyPI version](https://badge.fury.io/py/deterministic_zip_go.svg)](https://pypi.org/project/deterministic_zip_go)
 [![DockerHub Pulls](https://img.shields.io/docker/pulls/timoreymann/deterministic-zip)](https://hub.docker.com/r/timoreymann/deterministic-zip)
@@ -12,20 +19,35 @@ deterministic-zip
 [![Go Report Card](https://goreportcard.com/badge/github.com/timo-reymann/deterministic-zip)](https://goreportcard.com/report/github.com/timo-reymann/deterministic-zip)
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=timo-reymann_deterministic-zip&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=timo-reymann_deterministic-zip)
 
-<p align="center">
-	<img width="300" src="https://raw.githubusercontent.com/timo-reymann/deterministic-zip/main/.github/images/logo.png">
-    <br />
-    Simple (almost drop-in) replacement for zip that produces deterministic files.
-</p>
+Simple (almost drop-in) replacement for zip that produces deterministic files.
 
-## Features
+## Background
 
-- Drop-in tool for zip
-- Removes all metadata from files added for all platforms
-- Creates immutable zip files
-- Supports [`SOURCE_DATE_EPOCH`](https://reproducible-builds.org/docs/source-date-epoch/) for setting the modified date
+Why another zip-tool? What is this deterministic stuff?!
 
-## Installation
+When we are talking about deterministic it means that the hash of the zip file won't change unless the contents of the
+zip file changes.
+
+This means only the content, no metadata. You can achieve this with zip, yes.
+
+The problem that still remains is that the order is almost unpredictable and zip is very platform specific, so you will
+end up with a bunch of crazy shell pipelines. And I am not even talking about windows at this point.
+
+So this is where this tool comes in, it is intended to be a drop-in replacement for zip in your build process.
+
+The use cases for this are primary:
+
+- Zipping serverless code
+- Backups or other files that get rsynced
+
+### Want to know more about the topic of deterministic/reproducible builds?
+
+I can recommend the following resources:
+
+- [reproducible-builds.org](https://reproducible-builds.org/)
+- [Debian Wiki](https://wiki.debian.org/ReproducibleBuilds/About)
+
+## Install
 
 ### Automatic install
 
@@ -193,31 +215,12 @@ FROM base-image:tag
 COPY --from=timoreymann/deterministic-zip:latest /deterministic-zip /usr/bin/deterministic-zip
 ```
 
-## Motivation
+## Features
 
-Why another zip-tool? What is this deterministic stuff?!
-
-When we are talking about deterministic it means that the hash of the zip file won't change unless the contents of the
-zip file changes.
-
-This means only the content, no metadata. You can achieve this with zip, yes.
-
-The problem that still remains is that the order is almost unpredictable and zip is very platform specific, so you will
-end up with a bunch of crazy shell pipelines. And I am not even talking about windows at this point.
-
-So this is where this tool comes in, it is intended to be a drop-in replacement for zip in your build process.
-
-The use cases for this are primary:
-
-- Zipping serverless code
-- Backups or other files that get rsynced
-
-### Want to know more about the topic of deterministic/reproducible builds?
-
-I can recommend the following resources:
-
-- [reproducible-builds.org](https://reproducible-builds.org/)
-- [Debian Wiki](https://wiki.debian.org/ReproducibleBuilds/About)
+- Drop-in tool for zip
+- Removes all metadata from files added for all platforms
+- Creates immutable zip files
+- Supports [`SOURCE_DATE_EPOCH`](https://reproducible-builds.org/docs/source-date-epoch/) for setting the modified date
 
 ## Documentation
 
@@ -295,3 +298,6 @@ following libraries:
 - [pflag by spf13](https://github.com/spf13/pflag)
 - [go stdlib](https://github.com/golang/go)
 
+## License
+
+This project is licensed under the terms of the [LICENSE](./LICENSE) file.

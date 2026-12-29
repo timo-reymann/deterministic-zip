@@ -443,3 +443,11 @@ func TestConfiguration_ModifiedDate(t *testing.T) {
 		})
 	}
 }
+
+func TestNewConfiguration_DefaultCompressionLevel(t *testing.T) {
+	c := NewConfiguration()
+
+	if c.CompressionLevel != CompressionLevelDefault {
+		t.Errorf("NewConfiguration() CompressionLevel = %d, expected %d", c.CompressionLevel, CompressionLevelDefault)
+	}
+}

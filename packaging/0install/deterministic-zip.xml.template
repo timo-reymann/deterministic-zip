@@ -16,7 +16,7 @@
     <command name="run" path="deterministic-zip.exe"/>
     <implementation arch="Windows-x86_64" version="{version}" released="{released}">
       <manifest-digest/>
-      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/v{version}/deterministic-zip-{version}-windows-amd64.zip" type="application/zip"/>
+      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/{version}/deterministic-zip-{version}-windows-amd64.zip" type="application/zip"/>
     </implementation>
   </group>
 
@@ -24,11 +24,11 @@
     <command name="run" path="deterministic-zip"/>
     <implementation arch="Linux-x86_64" version="{version}" released="{released}">
       <manifest-digest/>
-      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/v{version}/deterministic-zip-{version}-linux-amd64.zip" type="application/zip"/>
+      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/{version}/deterministic-zip-{version}-linux-amd64.zip" type="application/zip"/>
     </implementation>
     <implementation arch="Linux-aarch64" version="{version}" released="{released}">
       <manifest-digest/>
-      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/v{version}/deterministic-zip-{version}-linux-arm64.zip" type="application/zip"/>
+      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/{version}/deterministic-zip-{version}-linux-arm64.zip" type="application/zip"/>
     </implementation>
   </group>
 
@@ -36,11 +36,11 @@
     <command name="run" path="deterministic-zip"/>
     <implementation arch="MacOSX-x86_64" version="{version}" released="{released}">
       <manifest-digest/>
-      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/v{version}/deterministic-zip-{version}-darwin-amd64.zip" type="application/zip"/>
+      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/{version}/deterministic-zip-{version}-darwin-amd64.zip" type="application/zip"/>
     </implementation>
     <implementation arch="MacOSX-aarch64" version="{version}" released="{released}">
       <manifest-digest/>
-      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/v{version}/deterministic-zip-{version}-darwin-arm64.zip" type="application/zip"/>
+      <archive href="https://github.com/timo-reymann/deterministic-zip/releases/download/{version}/deterministic-zip-{version}-darwin-arm64.zip" type="application/zip"/>
     </implementation>
   </group>
 </interface>

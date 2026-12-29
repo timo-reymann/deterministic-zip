@@ -19,6 +19,10 @@ executors:
   python:
     docker:
       - image: cimg/python:3.15
+  # Bundles 0install, 0template, gpg and git for the feed pipeline.
+  zero-install:
+    docker:
+      - image: 0installnet/0repo
 
 
 jobs:
@@ -104,9 +108,24 @@ jobs:
       - github-cli/install:
           version: "2.21.2"
       - run:
+          name: Install zip
+          command: sudo apt-get update -qq && sudo apt-get install -y -qq zip
+      - run:
+          name: Package release archives for the 0install feed
+          command: ./scripts/package-release.sh "${CIRCLE_TAG#v}"
+      - run:
           name: Publish release
-          command: |
-            gh release create ${CIRCLE_TAG} --generate-notes dist/*
+          command: gh release create ${CIRCLE_TAG} --generate-notes dist/*
+
+  publish_0install_feed:
+    executor: zero-install
+    # GITHUB_TOKEN and GPG_KEY are project-level environment variables,
+    # deliberately not a CircleCI context.
+    steps:
+      - checkout
+      - run:
+          name: Publish feed to GitHub Pages
+          command: ./scripts/publish-0install-feed.sh "${CIRCLE_TAG#v}"
 
   publish_python_wheel:
     executor: python
@@ -159,6 +178,14 @@ workflows:
           requires:
             - build
 
+      - publish_0install_feed:
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /.*/
+          requires:
+            - create_github_release
       - update_homebrew_formula:
           filters:
             branches:

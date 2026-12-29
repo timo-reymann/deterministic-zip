@@ -38,6 +38,9 @@ func Execute(noticeContent string) {
 	compressionSpec, err := zip.GetCompressionMethod(c.CompressionMethod)
 	errCheck(err, c)
 
+	compressionLevel, err := zip.GetCompressionLevel(c.CompressionLevel)
+	errCheck(err, c)
+
 	for _, f := range *features.Features() {
 		// Clean paths before each feature to take that logic off the features
 		c.CleanPaths()
@@ -48,7 +51,7 @@ func Execute(noticeContent string) {
 		}
 	}
 
-	output.Debugf("Using go zip compression method %d", compressionSpec)
+	output.Debugf("Using go zip compression method %d with level %d", compressionSpec, compressionLevel)
 
 	if err = zip.Create(c, compressionSpec); err != nil {
 		log.Fatalln(err)

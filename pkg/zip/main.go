@@ -38,7 +38,7 @@ func Create(c *cli.Configuration, compression uint16) error {
 	c.ZipFile = finalName
 
 	zipWriter := zip.NewWriter(newZipFile)
-	registerCompressors(zipWriter)
+	registerCompressors(zipWriter, c.CompressionLevel)
 
 	sort.Strings(c.SourceFiles)
 	for _, srcFile := range c.SourceFiles {
@@ -50,9 +50,9 @@ func Create(c *cli.Configuration, compression uint16) error {
 	return zipWriter.Close()
 }
 
-func registerCompressors(zipWriter *zip.Writer) {
+func registerCompressors(zipWriter *zip.Writer, level int) {
 	zipWriter.RegisterCompressor(zip.Deflate, func(w io.Writer) (io.WriteCloser, error) {
-		return flate.NewWriter(w, flate.BestSpeed)
+		return flate.NewWriter(w, level)
 	})
 }
 

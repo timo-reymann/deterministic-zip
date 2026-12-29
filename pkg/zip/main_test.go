@@ -444,3 +444,75 @@ func TestCreate_DeterministicJunkPaths(t *testing.T) {
 		os.Remove(tmpZip)
 	}
 }
+
+func TestCreate_CompressionLevel(t *testing.T) {
+	tmpDir := t.TempDir()
+
+	// Compressible source content, so the level makes a measurable difference
+	srcFile := filepath.Join(tmpDir, "compressible.txt")
+	rnd := rand.New(rand.NewSource(42))
+	alphabet := []byte("deterministic")
+	srcContent := make([]byte, 0, 64*1024)
+	for i := 0; i < 64*1024; i++ {
+		srcContent = append(srcContent, alphabet[rnd.Intn(len(alphabet))])
+	}
+	if err := os.WriteFile(srcFile, srcContent, 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	archiveFor := func(level int, method uint16) string {
+		config := cli.Configuration{
+			SourceFiles:       []string{srcFile},
+			CompressionLevel:  level,
+			CompressionMethod: Deflate,
+		}
+		tmpFile := createTmpFile()
+		tmpZip := tmpFile + extension
+		config.ZipFile = tmpZip
+
+		if err := Create(&config, method); err != nil {
+			t.Fatal(err)
+		}
+
+		if _, err := os.Stat(tmpZip); err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { os.Remove(tmpZip) })
+
+		return tmpZip
+	}
+
+	fast := archiveFor(1, zip.Deflate)
+	best := archiveFor(9, zip.Deflate)
+	stored := archiveFor(0, zip.Deflate)
+
+	fastSize, bestSize, storedSize := fileSize(fast), fileSize(best), fileSize(stored)
+
+	if fastSize == bestSize {
+		t.Fatalf("Expected different archive sizes for level 1 and 9, got %d for both", fastSize)
+	}
+	if bestSize >= fastSize {
+		t.Fatalf("Expected level 9 (%d bytes) to be smaller than level 1 (%d bytes)", bestSize, fastSize)
+	}
+	if storedSize <= bestSize {
+		t.Fatalf("Expected level 0 (%d bytes) to be larger than level 9 (%d bytes)", storedSize, bestSize)
+	}
+
+	// Same level must produce byte-identical archives
+	if checksum(fast) != checksum(archiveFor(1, zip.Deflate)) {
+		t.Fatal("Expected identical archives for the same compression level")
+	}
+
+	// The store method ignores the level entirely (files stored uncompressed)
+	if checksum(archiveFor(1, zip.Store)) != checksum(archiveFor(9, zip.Store)) {
+		t.Fatal("Expected identical archives for the store method, independent of the compression level")
+	}
+}
+
+func fileSize(path string) int64 {
+	info, err := os.Stat(path)
+	if err != nil {
+		return -1
+	}
+	return info.Size()
+}

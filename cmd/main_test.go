@@ -166,6 +166,21 @@ func TestExecute_SmokeTest(t *testing.T) {
 				}
 			},
 		},
+		{
+			name:       "zip file with compression level should be created",
+			args:       []string{"program", "--compression-level", "9", archiveName, "test_data/foo"},
+			shouldExit: false,
+			verify: func(t *testing.T) {
+				if _, err := os.Stat(archiveName); err != nil {
+					t.Error(err)
+				}
+			},
+		},
+		{
+			name:       "invalid compression level should exit with error",
+			args:       []string{"program", "--compression-level", "10", archiveName, "test_data/foo"},
+			shouldExit: true,
+		},
 	}
 
 	for _, tt := range tests {

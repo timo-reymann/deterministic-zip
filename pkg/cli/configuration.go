@@ -16,6 +16,10 @@ import (
 // ModifiedTimestamp contains the default modification timestamp used for all files in the archive
 var DefaultModifiedTimestamp = time.Date(2018, 11, 01, 0, 0, 0, 0, time.UTC)
 
+// CompressionLevelDefault is the default deflate compression level (fastest),
+// matching the hardcoded flate.BestSpeed used before the level became configurable
+const CompressionLevelDefault = 1
+
 // ErrMinimalParamsMissing states that the minimal arguments for the tool are not present, making it unprocessable
 var ErrMinimalParamsMissing = errors.New("required arguments for target file and at least one source missing")
 
@@ -47,6 +51,9 @@ type Configuration struct {
 
 	// CompressionMethod to use for the zip archive
 	CompressionMethod string
+
+	// CompressionLevel to use for the deflate compressor, 0-9 (0 = no compression, 9 = best)
+	CompressionLevel int
 
 	// Quiet eliminates all outputs
 	Quiet bool
@@ -93,6 +100,7 @@ func (conf *Configuration) defineFlags() {
 	conf.addStringsFlag(&conf.Exclude, "exclude", "x", []string{}, "Exclude specific file patterns")
 	conf.addStringsFlag(&conf.Include, "include", "i", []string{}, "Include only the specified file pattern")
 	conf.addStringFlag(&conf.CompressionMethod, "compression-method", "Z", "deflate", "Set the default compression method. \nCurrently the main methods supported by zip are store and deflate. \nCompression method can be set to:\n\nstore       Setting the compression method to store forces to store entries with no compression. \n            This is generally faster than compressing entries, but results in no space savings.\n\ndeflate     This is the default method for zip. If zip determines that storing is better than deflation, the entry will be stored instead.\n")
+	conf.flagSet.IntVar(&conf.CompressionLevel, "compression-level", CompressionLevelDefault, "Set the compression level for the deflate method.\nRanges from 0 (no compression) to 9 (best compression), where 1 trades compression ratio for speed.\nDefault is 1, keeping deterministic-zip optimized for fast builds.\nHas no effect if the compression method is store.\n")
 	conf.addStringFlag(&conf.LogFilePath, "logfile-path", "", "", "Open a logfile at the given path.\nBy default any existing file at that location is overwritten, but the --log-append option will result in an existing file being opened and the new log information appended to any existing information.")
 	conf.addBoolFlag(&conf.LogFileAppend, "log-append", "", false, "Append to existing logfile. Default is to overwrite.")
 	conf.addBoolFlag(&conf.isVersionCMD, "version", "", false, "Show version info")

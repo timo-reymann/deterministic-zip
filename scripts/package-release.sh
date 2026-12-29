@@ -25,5 +25,14 @@ for file in dist/deterministic-zip_*; do
   esac
   stem="$(basename "$file")"
   stem="${stem%.exe}"
-  zip -j "dist/deterministic-zip-${version}-${stem#deterministic-zip_}.zip" "$file"
+  # The 0install feed's run command expects the binary under its canonical
+  # name at the archive root, not under the platformed dist name.
+  case "$stem" in
+    *windows*) name="deterministic-zip.exe" ;;
+    *) name="deterministic-zip" ;;
+  esac
+  work="$(mktemp -d)"
+  cp "$file" "$work/$name"
+  (cd "$work" && zip -q "$OLDPWD/dist/deterministic-zip-${version}-${stem#deterministic-zip_}.zip" "$name")
+  rm -rf "$work"
 done
